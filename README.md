@@ -1,10 +1,11 @@
 ## Projeto de Conclusão de curso - IFPE
-Autores:
-> David Enéas - Desenvolvedor Back End
 
-> Emanuele Maria - Desenvolvedor Front End
-
-> Pedro Antonio - QA
+Envolvidos
+> |Discente| Função|
+> |-|-|
+> |David Enéas | Desenvolvedor Full Stack|
+> |Emanuele Maria | Desenvolvedor Front End|
+> |Pedro Antonio | QA|
 
 ### Iniciar o servidor local
 > php artisan serve
