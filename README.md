@@ -1,71 +1,49 @@
-## Projeto de Conclusão de curso - IFPE
+# Interface Acadêmica — TCC do IFPE
 
-Envolvidos
-> |Discente| Função|
-> |-|-|
-> |David Enéas | Desenvolvedor Full Stack|
-> |Emanuele Maria | Desenvolvedor Front End|
-> |Pedro Antonio | QA|
+Projeto de conclusão de curso desenvolvido no IFPE para uma interface de gestão acadêmica. A aplicação reúne fluxos de administração, professores e estudantes, utilizando PHP/Laravel, rotas e controllers organizados por perfil, modelos relacionais e views HTML.
 
-### Iniciar o servidor local
-> php artisan serve
-## Isso "liga" o site e permite que você o acesse localmente.
+## Funcionalidades evidenciadas nas rotas
 
-### Criar um controller
-> php artisan make:controller nomeDaEntidade
-## Cria um controller para a entidade especificada.
+| Perfil | Fluxos |
+| --- | --- |
+| Administrador | Cadastro, listagem e edição de alunos/professores, horários, turmas, matérias, acervo e empréstimos |
+| Estudante | Calendário acadêmico, boletim, acervo, empréstimo e solicitação de documentos |
+| Professor | Gestão das turmas, chamada e inserção de notas |
 
-### Criar uma migration
-> php artisan make:migration nomeDaMigrate
-## Cria uma migration que interagirá com o banco de dados.
+## Contexto técnico
 
-### Verificar status das migrations
-> php artisan migrate:status
-## Exibe o status das tabelas criadas e não criadas.
+- Arquitetura MVC com Laravel: rotas, controllers, models e views.
+- Autenticação e controle de acesso por fluxos de usuário.
+- Banco de dados relacional, migrações e modelo SQL em `modeloDoBd.sql`.
+- Dependências PHP registradas no Composer e recursos front-end empacotados via Node/Vite.
 
-### Executar as migrations
-> php artisan migrate
-## Cria as tabelas no banco de dados.
+## Estrutura
 
-### Resetar todas as migrations e recriar
-> php artisan migrate:fresh
-## Deleta todas as migrations e recria a estrutura do banco de dados.
+- `app/`: controllers, models e regras de aplicação.
+- `routes/`: endpoints web e API.
+- `database/`: migrações e artefatos de persistência.
+- `resources/views/`: interface.
+- `tests/`: testes.
 
-### Desfazer a última migration
-> php artisan migrate:rollback
-## Desfaz a última modificação no banco de dados.
+## Desenvolvimento local
 
-### Resetar todas as migrations
-> php artisan migrate:reset
-## Desfaz todas as migrações, apagando todas as tabelas do banco de dados.
+Use uma versão de PHP compatível com `composer.json`, Composer, Node.js e um banco de dados local de testes. A partir da raiz:
 
-### Resetar e recriar todas as migrations
-> php artisan migrate:refresh
-## Desfaz e recria todas as tabelas no banco de dados.
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+npm install
+```
 
-### Criar um model
-> php artisan make:model nomeModel
-## Cria um model para interagir com o banco de dados.
+Configure a conexão do banco no arquivo local `.env`, então aplique `php artisan migrate`, compile os recursos conforme `package.json` e inicie `php artisan serve`. Use somente dados de teste. Comandos como `migrate:fresh`, `migrate:reset` e `migrate:rollback` podem remover dados; não os execute em banco compartilhado ou de produção.
 
-### Instalar Jetstream (um pacote open source para Laravel)
-> composer require laravel/jetstream
-## Instala o pacote Jetstream.
+## Equipe
 
-### Instalar Jetstream com Livewire (requer Node.js no PATH)
-> php artisan jetstream:install livewire
-## Instala Jetstream com suporte a Livewire para quem utiliza o Livewire.
+| Pessoa | Papel |
+| --- | --- |
+| David Enéas | Desenvolvimento Full Stack |
+| Emanuele Maria | Desenvolvimento Front End |
+| Pedro Antonio | QA |
 
-### Instalar dependências e compilar recursos
-> npm install
-## Instala as dependências necessárias.
-
-> npm run dev
-### Compila os recursos necessários.
-
-### Publicar arquivos de rotas
-> php artisan vendor:publish
-## Exibe todos os arquivos de rotas disponíveis para publicação.
-
-# Dica
-## Sempre que criar um controller ou migration, execute os comandos com o servidor PHP em execução.
-## Assim, basta selecionar o número correspondente à ação desejada durante a execução.
+**Estado:** projeto acadêmico histórico. Antes de implantação real, revise dependências e controles de acesso. O sistema demonstra competências de arquitetura backend, modelagem relacional e integração de interfaces.
